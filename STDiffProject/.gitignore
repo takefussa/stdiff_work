@@ -1,0 +1,28 @@
+# --- データセットと巨大ファイル ---
+datasets/
+data/
+*.tar
+*.zip
+*.gz
+
+# --- 学習の出力結果・モデルの重み ---
+outputs/
+logs/
+results/
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# --- Python仮想環境・キャッシュ ---
+.venv*/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+
+# --- その他 ---
+.DS_Store
+.vscode/
+.idea/

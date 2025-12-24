@@ -1,0 +1,40 @@
+Dataset:
+    name: 'BRAIN_MRI'
+    dir: '/home/take/stdiff_work/datasets/brainmri_frames'
+    phase: 'deploy'
+    dev_set_size: null
+    batch_size: 64
+    num_workers: 0 #16
+    num_channels: 1
+    image_size: 224
+    num_observed_frames: 2
+    num_predict_frames: 1
+    test_num_observed_frames: 2
+    test_num_predict_frames: 1
+    rand_Tp: 1
+    rand_predict: False
+    half_fps: False
+
+STDiff:
+    Diffusion:
+        unet_config:
+            sample_size: 224
+    DiffNet:
+        MotionEncoder:
+            image_size: 224
+
+TestCfg:
+    ckpt_path: "/home/take/stdiff_work/STDiffProject/outputs/brainmri_sde_224"  # ★学習したモデル
+    test_results_path: "/home/take/stdiff_work/STDiffProject/outputs/brainmri_sde_224/test_ddpm100"  # ★結果の保存先
+    scheduler: 
+        name: 'DDPM' #'DPMMS' or 'DDPM'
+        sample_steps: 100
+
+    fps: 1
+    metrics: ['PSNR', 'SSIM'] #['PSNR', 'SSIM', 'LPIPS', 'InterLPIPS']
+    random_predict:
+        first_pred_sample_num: 1 #10
+        first_pred_parralle_bs: 4
+        sample_num: 1 #10
+        fix_init_noise: False
+        
